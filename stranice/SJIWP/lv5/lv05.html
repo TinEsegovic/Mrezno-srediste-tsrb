@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro Gaming & Synth Festival 2026</title>
+</head>
+<body>
+
+    <div style="background-color: #ffffff; width: 85%; margin-left: 10%; padding: 10px;">
+        <h1 style="text-align: center; color: #555555;">Retro Gaming & Synth Festival</h1>
+        <p style="color: #444444;">
+            Retro Gaming & Synth Festival je dvodnevno okupljanje ljubitelja starih arkadnih igara, piksel umjetnosti i elektroničke glazbe 80-ih godina. 
+            Posjetitelji će moći isprobati originalne konzole koje su obilježile povijest videoigara. 
+            <strong>Ulaz na sve radionice je potpuno besplatan</strong> za sve učenike i studente uz predočenje iskaznice.
+        </p>
+    </div>
+
+    <div style="background-color: #ffffff; width: 85%; padding: 8px;">
+        <h2 title="Informacije o timu koji stoji iza događaja">O organizatorima i ideji</h2>
+        <p>
+            Ideja za ovaj festival nastala je u maloj školskoj informatičkoj radionici iz čiste ljubavi prema starom hardveru. 
+            Smatramo da moderne igre imaju nevjerojatnu grafiku, ali <em>stari klasici imaju posebnu dušu</em> i uče nas kako se s malo memorije moglo napraviti čudo.
+        </p>
+    </div>
+
+    <hr style="width: 85%; margin-left: 0;">
+
+    <div style="background-color: #ffffff; width: 85%; padding: 8px;">
+        <h2 title="Glavne aktivnosti i nastupi na festivalu">Festivalski program i izložba</h2>
+        <p>
+            Glavni dio programa čini izložba rijetkih računala i turnir u klasičnim igrama. 
+            Ove godine posebno ističemo <mark>noćni turnir u Tetrisu</mark> koji počinje točno u 22:00 sata na glavnoj pozornici.
+        </p>
+        <p>
+            Cijena jednodnevne ulaznice za odrasle iznosila je <del>15 EUR</del>, ali smo je uz pomoć sponzora snizili na <ins>8 EUR</ins>. 
+            Osvježenje u pauzama osigurano je uz domaći sok i vodu (H<sub>2</sub>O) na svim štandovima, a pobjednik turnira osvaja nagradu 2<sup>10</sup> bodova na klupskoj ljestvici.
+            <br>
+            <small>*Napomena: Broj mjesta za turnir je ograničen na 32 igrača.</small>
+        </p>
+
+        <h3>Himna festivala</h3>
+        <p>
+            Za kraj svakog dana puštamo kratku festivalsku pjesmicu koja poziva sve posjetitelje na plesni podij.
+        </p>
+
+        <!-- Primjer 1: Korištenje oznake <br> -->
+        <p>
+            Pikseli plešu na starom ekranu,<br>
+            zvukovi čipa bude novu stranu,<br>
+            tipkovnica klikće sve do kasne noći,<br>
+            tko voli retro, sigurno će doći!
+        </p>
+
+        <!-- Primjer 2: Korištenje oznake <pre> -->
+        <pre>
+Pikseli plešu    na starom ekranu,
+  zvukovi čipa   bude novu stranu,
+    tipkovnica klikće   sve do kasne noći,
+      tko voli retro,   sigurno će doći!
+        </pre>
+
+        <!-- OBJAŠNJENJE RAZLIKE IZMEĐU <br> I <pre>:
+             Oznaka <br> služi isključivo za prijelom retka unutar običnog teksta. Preglednik pritom i dalje 
+             ignorira višestruke razmake (sve spaja u jedan razmak) i zadržava standardni font stranice.
+             Oznaka <pre> (preformatted text) čuva apsolutno svaki razmak, tabulator i prijelom retka točno 
+             onako kako su napisani u HTML kodu, a tekst automatski prikazuje u fontu jednake širine slova (monospace). -->
+    </div>
+
+
+    <div style="background-color: #ffffff; width: 85%; padding: 8px;">
+        <h2>Dodatne informacije za posjetitelje</h2>
+        <p>
+            Svi natjecatelji trebaju doći najmanje 15 minuta prije početka svog kruga kako bi provjerili kontrolere i postavke ekrana. 
+            Za sva pitanja na licu mjesta dostupni su volonteri kod glavnog ulaza.
+        </p>
+    </div>
+
+</body>
+</html>
+<!-- 0. 
+
+a) HTML govori pregledniku kako strukturirati i prikazati sadržaj web stranice 
+
+b) <title> se ne prikazuje unutar stranice dok se <h1> prikazuje na samoj web stranici 
+
+c) nesting znači stavljanje jednog HTML elementa unutar drugog. -->
+
+<!--
+1. 
+<!DOCTYPE html> 
+
+<html lang="hr"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <title>Digitalna izložba</title> 
+
+
+
+  NEDOSTATAK 1: Nedostaje zatvorena oznaka </head>.  
+
+  Preglednik mora znati gdje završava zaglavlje, a počinje tijelo dokumenta. 
+
+
+
+</head> 
+
+<body> 
+
+
+
+  NEDOSTATAK 2: Nedostaje zatvorena oznaka </h1>.  
+
+  Element h1 mora biti zatvoren prije nego što započne novi blok element poput paragrafa <p>. 
+
+<h1>Glasovi koje volim</h1> 
+
+<p>Ovdje počinje moja izložba.</p> 
+
+
+
+  NEDOSTATAK 3 (Strukturni/Semantički): Naslov izložbe je "Glasovi koje volim",  
+
+  dok je u kartici preglednika (<title>) definiran tekst "Digitalna izložba".  
+
+  Iako tehnički radi, naslov stranice i glavni naslov trebali bi biti usklađeni  
+
+  kako bi korisnik lakše razumio kontekst. 
+
+
+</body> 
+
+</html> 
+
+ 
+
+b) Izvorni HTML je ono što je napisano (tekst s greškama), a DOM je ono što je preglednik od toga shvatio i izgradio u memoriji -->
+
+<!--
+2. 
+
+ 
+
+Oznaka <br> (Line Break): Služi isključivo za prisilni prijelom retka unutar običnog teksta. 
+
+Oznaka <pre> (Preformatted Text): Prikazuje tekst točno onako kako je napisan u izvornom kodu. 
+-->
+
+<!--
+
+-->
+<!--
+3. 
+  ŠTO JE PROMIJENJENO I ZAŠTO:
+         Uklonio sam samostalne <br> oznake koje su se nalazile između <div> blokova te dodatne margine na <hr>,
+         jer <br> nije namijenjen stvaranju razmaka između sekcija nego prijelomu retka unutar teksta. -->
+<!--
+4. 
+
+U HTML kod možeš dodati style atribut direktno na elemente. Na primjer, promjena boje teksta i pozadine: 
+
+<h1 style="color: darkblue;">Naslov lekcije</h1> 
+
+<p style="background-color: lightyellow;">Ovaj tekst ima žutu pozadinu radi bolje čitljivosti.</p> 
+
+ 
+
+Odvajanje CSS-a u posebnu .css datoteku olakšava rad na većim projektima jer kod ostaje pregledan, a stilove možemo mijenjati na cijeloj web stranici odjednom umjesto da idemo od elementa do elementa. 
+
+ 
+
+NEISPRAVAN PRIMJER: 
+
+Neispravno: tagovi se križaju 
+
+<p>Ovo je <strong>podebljan tekst</p> ali tagovi su se pomiješali.</strong> 
+
+ 
+
+ISPRAVLJENO: 
+
+Ispravno: tag koji se zadnji otvori, prvi se zatvara 
+
+<p>Ovo je <strong>podebljan tekst</strong> ali tagovi su se pomiješali.</p>         
+-->

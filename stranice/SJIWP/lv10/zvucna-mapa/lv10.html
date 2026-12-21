@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Multimedijska stranica posvećena zvukovima i prizorima grada: tramvaju, kiši na ulici i parku.">
+    <meta name="author" content="Tin Esegovic">
+    <title>Zvukovi i prizori grada | Multimedija</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 16px;
+            background-color: #f4f7f9;
+            color: #1f2933;
+        }
+        header, main, footer {
+            max-width: 900px;
+            margin: 0 auto 24px auto;
+        }
+        nav a {
+            margin-right: 16px;
+            font-weight: bold;
+        }
+        section {
+            background-color: #ffffff;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #d9e2ec;
+        }
+        img, video {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+        audio {
+            display: block;
+            width: 100%;
+            max-width: 480px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Zvukovi i prizori grada</h1>
+        <p>
+            Kratki multimedijski pregled svakodnevnih gradskih motiva kroz fotografije, kratke zvučne zapise i videozapise iz okoline.
+        </p>
+        <nav aria-label="Unutarnja navigacija po cjelinama">
+            <a href="#prvi">Tramvaj</a>
+            <a href="#drugi">Kiša na ulici</a>
+            <a href="#treci">Park</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="prvi">
+            <h2>Tramvaj</h2>
+            <p>
+                Karakterističan zvuk gradskog tramvaja na tračnicama prati svakodnevno kretanje kroz gradske četvrti.
+                U nastavku su prikazani prizor tramvaja i kratki zvučni zapis njegove vožnje.
+            </p>
+            <img src="slike/tramvaj.jpeg" alt="Gradski tramvaj na tračnicama u gradskoj ulici">
+            <audio controls preload="metadata">
+                <source src="zvukovi/tramvaj.mp3" type="audio/mpeg">
+                Preglednik ne podržava audio.
+            </audio>
+        </section>
+
+        <section id="drugi">
+            <h2>Kiša na ulici</h2>
+            <p>
+                Kišne kapi po asfaltu i lišću stvaraju prepoznatljiv umirujući šum koji mijenja ugođaj gradske ulice.
+                Prikazani su fotografija mokre ulice i kratak zvučni zapis kiše.
+            </p>
+            <img src="slike/kisa na ulici.jpeg" alt="Kiša i odrazi na mokrom gradskom kolniku">
+            <audio controls preload="metadata">
+                <source src="zvukovi/kisa.mp3" type="audio/mpeg">
+                Preglednik ne podržava audio.
+            </audio>
+        </section>
+
+        <section id="treci">
+            <h2>Park</h2>
+            <p>
+                Gradski park donosi mirniji prirodni ambijent, zelenilo i tiše zvukove u usporedbi s prometnim ulicama.
+                U nastavku su slika parka, zvučni zapis ambijenta te lokalni i vanjski videozapis.
+            </p>
+            <img src="slike/park.jpeg" alt="Staza i drveće u mirnom gradskom parku">
+            <audio controls preload="metadata">
+                <source src="zvukovi/park.mp3" type="audio/mpeg">
+                Preglednik ne podržava audio.
+            </audio>
+
+            <h3>Lokalni videozapis</h3>
+            <video controls preload="metadata" width="480">
+                <source src="video/park.mp4" type="video/mp4">
+                Preglednik ne podržava video.
+            </video>
+
+            <h3>Tematski videozapis (YouTube)</h3>
+            <!-- Umjesto iframe okvira priložena je izravna poveznica jer ugrađeni prikaz nije radio (pogreška/blokiranje ugradnje playera). -->
+            <p>
+                <a href="https://www.youtube.com/watch?v=4yZheqgyG-w" target="_blank" rel="noopener">Otvori tematski videozapis na YouTubeu</a>
+            </p>
+        </section>
+    </main>
+
+</body>
+</html>

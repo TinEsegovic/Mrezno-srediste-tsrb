@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator matrica</title>
+    <style>
+        /* Osnovno resetiranje i postavke stranice */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-family: system-ui,sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* Gornje kontrole: dimenzije i operacija */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding-bottom: 24px;
+            margin-bottom: 36px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dimensions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dimensions label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .dimensions select {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-family: system-ui,sans-serif;
+            font-weight: 500;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .dimensions select:focus {
+            outline: none;
+            border-color: #334155;
+        }
+
+        .multiply-sign {
+            color: #94a3b8;
+            user-select: none;
+        }
+
+        /* Prekidač operacije (+ ili -) */
+        .operation-toggle {
+            display: inline-flex;
+            background-color: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+
+        .op-btn {
+            border: none;
+            background-color: transparent;
+            color: #64748b;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .op-btn:hover {
+            color: #0f172a;
+        }
+
+        .op-btn.active {
+            background-color: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Raspored matrica: A [±] B = C */
+        .equation {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .matrix-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            max-width: 100%;
+        }
+
+        .matrix-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+        }
+
+        .matrix-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 4px;
+        }
+
+        .matrix-wrapper {
+            display: inline-flex;
+            align-items: stretch;
+        }
+
+        /* Matrične zagrade */
+        .bracket-left {
+            width: 10px;
+            border-left: 2px solid #1e293b;
+            border-top: 2px solid #1e293b;
+            border-bottom: 2px solid #1e293b;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        .bracket-right {
+            width: 10px;
+            border-right: 2px solid #1e293b;
+            border-top: 2px solid #1e293b;
+            border-bottom: 2px solid #1e293b;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            margin-left: 6px;
+            flex-shrink: 0;
+        }
+
+        .matrix-grid {
+            display: grid;
+            gap: 6px;
+        }
+
+        .symbol {
+            font-family: system-ui,sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: #94a3b8;
+            user-select: none;
+            padding-top: 20px;
+        }
+
+        /* Ćelije matrica A i B */
+        .cell-input {
+            width: 56px;
+            height: 44px;
+            text-align: center;
+            font-family: system-ui,sans-serif;
+            font-size: 15px;
+            color: #0f172a;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            padding-left:14px;
+        }
+
+        .cell-input:focus {
+            outline: none;
+            border-color: #0f172a;
+            box-shadow: 0 0 0 1px #0f172a;
+        }
+
+        /* Ćelije rezultantne matrice C */
+        .cell-result {
+            width: 56px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui,sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            user-select: all;
+           
+        }
+
+        /* Manje ćelije za veće dimenzije */
+        .matrix-grid.compact .cell-input,
+        .matrix-grid.compact .cell-result {
+            width: 44px;
+            height: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <!-- Kontrole dimenzija i operacije -->
+        <section class="controls" aria-label="Postavke">
+            <div class="dimensions">
+                <label for="rowsSelect">Redci</label>
+                <select id="rowsSelect">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                </select>
+
+                <span class="multiply-sign">×</span>
+
+                <label for="colsSelect">Stupci</label>
+                <select id="colsSelect">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                </select>
+            </div>
+
+            <div class="operation-toggle" role="group" aria-label="Operacija">
+                <button type="button" id="opAddBtn" class="op-btn active" onclick="setOperation('add')">
+                    Zbrajanje (+)
+                </button>
+                <button type="button" id="opSubBtn" class="op-btn" onclick="setOperation('sub')">
+                    Oduzimanje (−)
+                </button>
+            </div>
+        </section>
+
+        <!-- Prikaz jednadžbe: A [±] B = C -->
+        <section class="equation" aria-label="Računanje matrica">
+            <div class="matrix-block">
+                <span class="matrix-label">Matrica A</span>
+                <div class="matrix-scroll">
+                    <div class="matrix-wrapper">
+                        <div class="bracket-left"></div>
+                        <div id="gridA" class="matrix-grid"></div>
+                        <div class="bracket-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="operatorSymbol" class="symbol">+</div>
+
+            <div class="matrix-block">
+                <span class="matrix-label">Matrica B</span>
+                <div class="matrix-scroll">
+                    <div class="matrix-wrapper">
+                        <div class="bracket-left"></div>
+                        <div id="gridB" class="matrix-grid"></div>
+                        <div class="bracket-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="symbol">=</div>
+
+            <div class="matrix-block">
+                <span class="matrix-label">Rezultat C</span>
+                <div class="matrix-scroll">
+                    <div class="matrix-wrapper">
+                        <div class="bracket-left"></div>
+                        <div id="gridC" class="matrix-grid"></div>
+                        <div class="bracket-right"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const MAX_DIM = 8;
+
+        // Stanje aplikacije: dimenzije, operacija i spremljene vrijednosti matrica A i B
+        const state = {
+            rows: 3,
+            cols: 3,
+            operation: 'add', // 'add' ili 'sub'
+            matrixA: Array.from({ length: MAX_DIM }, () => Array(MAX_DIM).fill(0)),
+            matrixB: Array.from({ length: MAX_DIM }, () => Array(MAX_DIM).fill(0))
+        };
+
+        const rowsSelect = document.getElementById('rowsSelect');
+        const colsSelect = document.getElementById('colsSelect');
+        const gridA = document.getElementById('gridA');
+        const gridB = document.getElementById('gridB');
+        const gridC = document.getElementById('gridC');
+        const operatorSymbol = document.getElementById('operatorSymbol');
+        const opAddBtn = document.getElementById('opAddBtn');
+        const opSubBtn = document.getElementById('opSubBtn');
+
+        // Čisti decimalne greške tipa 0.30000000000000004
+        function formatNumber(num) {
+            if (Object.is(num, -0) || Math.abs(num) < 1e-12) {
+                return '0';
+            }
+            const rounded = Math.round(num * 1e6) / 1e6;
+            return rounded.toString();
+        }
+
+        function init() {
+            rowsSelect.addEventListener('change', (e) => {
+                state.rows = parseInt(e.target.value, 10);
+                renderMatrices();
+            });
+
+            colsSelect.addEventListener('change', (e) => {
+                state.cols = parseInt(e.target.value, 10);
+                renderMatrices();
+            });
+
+            renderMatrices();
+        }
+
+        function setOperation(op) {
+            state.operation = op;
+            const isAdd = op === 'add';
+
+            operatorSymbol.textContent = isAdd ? '+' : '−';
+            opAddBtn.classList.toggle('active', isAdd);
+            opSubBtn.classList.toggle('active', !isAdd);
+
+            updateResult();
+        }
+
+        function renderMatrices() {
+            const { rows, cols } = state;
+            const isCompact = cols >= 6;
+
+            [gridA, gridB, gridC].forEach((grid) => {
+                grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+                grid.classList.toggle('compact', isCompact);
+            });
+
+            gridA.innerHTML = '';
+            gridB.innerHTML = '';
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    gridA.appendChild(createInputCell('A', r, c, state.matrixA[r][c]));
+                    gridB.appendChild(createInputCell('B', r, c, state.matrixB[r][c]));
+                }
+            }
+
+            updateResult();
+        }
+
+        function createInputCell(matrixName, r, c, value) {
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.step = 'any';
+            input.inputMode = 'decimal';
+            input.id = `cell-${matrixName}-${r}-${c}`;
+            input.value = value === 0 ? '0' : value;
+            input.className = 'cell-input';
+            input.setAttribute('aria-label', `Matrica ${matrixName}, redak ${r + 1}, stupac ${c + 1}`);
+
+            input.addEventListener('focus', (e) => {
+                e.target.select();
+            });
+
+            // Prazno polje u računu se tretira kao 0
+            input.addEventListener('input', (e) => {
+                const parsed = parseFloat(e.target.value);
+                const numericVal = Number.isNaN(parsed) ? 0 : parsed;
+
+                if (matrixName === 'A') {
+                    state.matrixA[r][c] = numericVal;
+                } else {
+                    state.matrixB[r][c] = numericVal;
+                }
+
+                updateResult();
+            });
+
+            input.addEventListener('blur', (e) => {
+                if (e.target.value.trim() === '') {
+                    e.target.value = '0';
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    moveToNextCell(matrixName, r, c);
+                }
+            });
+
+            return input;
+        }
+
+        function moveToNextCell(matrixName, r, c) {
+            let nextC = c + 1;
+            let nextR = r;
+            let nextMat = matrixName;
+
+            if (nextC >= state.cols) {
+                nextC = 0;
+                nextR++;
+            }
+            if (nextR >= state.rows) {
+                nextR = 0;
+                nextMat = matrixName === 'A' ? 'B' : 'A';
+            }
+
+            const nextInput = document.getElementById(`cell-${nextMat}-${nextR}-${nextC}`);
+            if (nextInput) {
+                nextInput.focus();
+            }
+        }
+
+        function updateResult() {
+            const { rows, cols, operation } = state;
+            gridC.innerHTML = '';
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const a = state.matrixA[r][c] || 0;
+                    const b = state.matrixB[r][c] || 0;
+                    const result = operation === 'add' ? a + b : a - b;
+
+                    const cell = document.createElement('div');
+                    cell.className = 'cell-result';
+                    cell.textContent = formatNumber(result);
+                    cell.setAttribute('aria-label', `Rezultat redak ${r + 1}, stupac ${c + 1}: ${formatNumber(result)}`);
+
+                    gridC.appendChild(cell);
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

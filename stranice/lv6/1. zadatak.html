@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold; font-style: italic; text-align: center; text-decoration: underline; line-height: 1.5;">Primjer čitljivog odlomka.</p>
+    <p style="color: red;">Prvi element: naziv boje (red)</p>
+    <p style="color: #FF0000;">Drugi element: HEX zapis (#FF0000)</p>
+    <p style="color: rgb(255, 0, 0);">Treći element: RGB zapis (rgb(255, 0, 0))</p>
+</body>
+</html>
+<!--
+0.
+CSS (Cascading Style Sheets) opisuje izgled HTML sadržaja. Inline CSS piše se u atributu style pojedinog
+elementa. U ovoj vježbi koristimo ga radi učenja sintakse; u stvarnim većim projektima pravila je
+preglednije izdvojiti u zasebnu CSS datoteku. Uz boje navodi se j i font-size, font-family, font-weight, textalign, line-height; stilove biraj prema čitljivosti i jasnoj hijerarhiji, ne samo radi ukrasa.
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Arial, sans-serif;">Primjer čitljivog odlomka.</p>
+Mali pokus: na istom odlomku redom isprobaj font-size: 18px; font-family: Georgia, serif; font-weight: bold;
+font-style: italic; text-align: center; text-decoration: underline; line-height: 1.5. Nakon svake promjene
+objasni što se promijenilo u prikazu teksta. Razlikuj izgled slova od značenja HTML oznaka <strong> i <em>
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Arial, sans-serif;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Visina slova postavljena je na točno 18 piksela. Budući da je polazni kod već imao 18px, veličina se na oko ne mijenja u odnosu na početak, 
+ali se izričito fiksira umjesto da ovisi o zadanoj veličini preglednika.
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Glatki bezserifni font (Arial) zamijenjen je serifnim fontom (Georgia, ili zamjenskim serif fontom ako Georgia nije dostupna), 
+pa slova dobivaju male završne crtice (serif poteze) i nešto klasičniji izgled.
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Debljina poteza slova povećana je na podebljano (bold), pa su slova tamnija i teža u vizualnom dojmu.
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold; font-style: italic;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Slova su nagnuta udesno (italic / kurziv), pri čemu Georgia ima posebno oblikovan kurziv, a ne samo mehanički nagnut uspravan tekst.
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold; font-style: italic; text-align: center;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Tekst unutar odlomka pomaknut je tako da je vodoravno centriran po sredini širine <p> elementa (umjesto poravnanja ulijevo).
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold; font-style: italic; text-align: center; text-decoration: underline;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Ispod cijelog teksta u odlomku povučena je vodoravna crta.
+
+<p style="color: #17324D; background-color: rgb(235, 245, 250); font-size: 18px; font-family: Georgia, serif; font-weight: bold; font-style: italic; text-align: center; text-decoration: underline; line-height: 1.5;">Primjer čitljivog odlomka.</p>
+Što se promijenilo: Visina retka povećana je na 1,5 puta veličinu fonta ($18\text{px} \times 1{,}5 = 27\text{px}$), što dodaje više okomitog zraka iznad i ispod redaka
+(najviše se vidi kad tekst prelomi u više redaka).
+
+Izgled slova (font-weight: bold, font-style: italic): Utječe isključivo na vizualni prikaz u pregledniku. 
+Tekst može izgledati podebljano ili nagnuto, ali sam CSS ne daje nikakvo semantičko (smisaono) značenje tom dijelu teksta.
+
+<strong> označava važan sadržaj (npr. bitno upozorenje, ključni uvjet ili važnu informaciju), a preglednici ga po zadanom prikazuju podebljano.
+
+<em> označava naglašeni sadržaj (promjenu naglaska ili intonacije u rečenici), a preglednici ga po zadanom prikazuju kurzivom.
+
+Ista se boja može zapisati kao naziv (red), HEX (#FF0000), RGB (rgb(255, 0, 0)) ili HSL (hsl(0, 100%, 50%)).
+Isprobaj tri zapisa crvene boje na tri kratka elementa i potvrdi da izgledaju jednako. Zatim odaberi vlastitu
+paletu od najviše četiri boje.
+
+<p style="color: red;">Prvi element: naziv boje (red)</p>
+<p style="color: #FF0000;">Drugi element: HEX zapis (#FF0000)</p>
+<p style="color: rgb(255, 0, 0);">Treći element: RGB zapis (rgb(255, 0, 0))</p>
+
+Potvrda: Sva tri zapisa (red, #FF0000 i rgb(255, 0, 0)) u standardnom sRGB prostoru predstavljaju potpuno istu čistu crvenu boju 
+(puni crveni kanal 255 / FF, nula zelenog i nula plavog), pa sva tri elementa u pregledniku izgledaju jednako.
+
+Tamnoplava (#17324D)
+
+Vrlo svijetloplava (#EBF5FA)
+
+Topla tamnosiva (#2B2D42)
+
+Prigušena koraljno-crvena (#C84B31)
+-->

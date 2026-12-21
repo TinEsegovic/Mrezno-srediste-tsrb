@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Školski dan tehnologije i e-sporta</title>
+</head>
+<body>
+
+    <!-- Promijenio sam oznake neuređene liste u kvadratne (list-style-type: square)
+         i oznake uređene liste u velike rimske brojeve (list-style-type: upper-roman)
+         kako bi liste bile vizualno preglednije i jasnije odvojene.
+         U tablici sam koristio colspan za zajedničke aktivnosti u svim prostorima i rowspan
+         za kvalifikacije turnira koje traju dva termina u Velikoj dvorani.
+         Dodao sam boju naslova (#17324D) kako bi se naslovi lakše uočili u odnosu na običan tekst.
+
+         OTKRIĆE NAKON POKUSA (privremeno uklanjanje </li> i ćelije iz tablice):
+         - Kad se privremeno izostavi </li>, preglednik u DOM-u najčešće sam zatvori stavku prije sljedećeg <li> ili kraja liste, ali ako ugniježđena <ul> nije zatvorena na pravom mjestu, može doći do pomaka u hijerarhiji ugniježđene liste.
+         - Kad se privremeno ukloni jedna <td> ćelija iz običnog retka tablice, taj redak dobije jedan stupac manje, pa se granice ćelija pomaknu udesno ili se redak čini kraćim u odnosu na ostale retke. -->
+
+    <h1 style="color: #17324D;">Školski dan tehnologije i e-sporta</h1>
+    <p>Dobro došli na naš godišnji školski događaj posvećen programiranju, mrežama, mikrokontrolerima i školskim turnirima!</p>
+
+    <hr>
+
+    <h2 style="color: #17324D;">Sadržaji i lokacije u školi</h2>
+    <ul style="list-style-type: square;">
+        <li>Velika školska dvorana (glavna pozornica i e-sport turnir)</li>
+        <li>Informatički kabinet 1 (radionica mreža i skriptiranja)</li>
+        <li>Informatički kabinet 2 (radionica baza podataka i weba)</li>
+        <li>Laboratorij za automatiku i Arduino</li>
+        <li>Izložbeni štandovi učeničkih timova</li>
+        <li>Školski hol (info pult i kutak za predah)</li>
+    </ul>
+
+    <h2 style="color: #17324D;">Kako se prijaviti i doći do nagrade</h2>
+    <ol style="list-style-type: upper-roman;">
+        <li>Prijavi se za radionicu ili turnir kod razrednika ili na školskom info pultu najkasnije dan prije događaja.</li>
+        <li>Ujutro obavi brzi dolazak i preuzmi svoju učeničku oznaku s rasporedom timova.</li>
+        <li>Sudjeluj u zadanoj radionici ili meču te dovrši svoj zadatak unutar predviđenog vremena.</li>
+        <li>Predstavi svoj rad ili rezultat komisiji i preuzmi diplomu te simboličnu nagradu na zatvaranju.</li>
+    </ol>
+
+    <h2 style="color: #17324D;">Pojmovi koje vrijedi znati</h2>
+    <dl>
+        <dt>Check-in</dt>
+        <dd>Jutarnja prijava učenika i gostiju na ulazu u školu radi potvrde dolaska i preuzimanja rasporeda.</dd>
+
+        <dt>Prototip</dt>
+        <dd>Rani radni model sklopa, aplikacije ili igre koji tim složi kako bi testirao osnovnu ideju prije završne verzije.</dd>
+
+        <dt>Kvalifikacije</dt>
+        <dd>Početni krug natjecanja ili provjere kroz koji ekipe prolaze prije polufinala i finala turnira.</dd>
+    </dl>
+
+    <h2 style="color: #17324D;">Raspored po vremenskim blokovima</h2>
+    <ol>
+        <li>
+            <strong>Jutro</strong>
+            <ul>
+                <li>Dolazak učenika, check-in i pozdravni govor ravnatelja</li>
+                <li>Početak kvalifikacija u školskom e-sport turniru</li>
+                <li>Prvi krug radionica (Arduino, mreže i web)</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Podne</strong>
+            <ul>
+                <li>Pauza za marendu i odmor u školskom holu</li>
+                <li>Obilazak izložbenih štandova učeničkih projekata</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Poslijepodne</strong>
+            <ul>
+                <li>Drugi krug radionica i dovršavanje učeničkih prototipova</li>
+                <li>Završni mečevi turnira i prezentacija najboljih radova</li>
+                <li>Proglašenje pobjednika i podjela priznanja</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2 style="color: #17324D;">Detaljan raspored po prostorima i terminima</h2>
+    <table style="border-collapse: collapse;">
+        <caption>Raspored aktivnosti po prostorima — Školski dan tehnologije i e-sporta</caption>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">Vrijeme</th>
+            <th style="border: 1px solid #567; padding: 6px;">Velika dvorana</th>
+            <th style="border: 1px solid #567; padding: 6px;">Informatički kabinet 1</th>
+            <th style="border: 1px solid #567; padding: 6px;">Arduino laboratorij</th>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">08:30</th>
+            <td colspan="3" style="border: 1px solid #567; padding: 6px;">Zajedničko otvaranje događaja i podjela rasporeda</td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">09:15</th>
+            <td rowspan="2" style="border: 1px solid #567; padding: 6px;">Kvalifikacije školskog e-sport turnira (traje dva termina)</td>
+            <td style="border: 1px solid #567; padding: 6px;">Radionica: Osnove mrežnih protokola</td>
+            <td style="border: 1px solid #567; padding: 6px;">Sastavljanje prvog LED sklopa</td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">10:15</th>
+            <td style="border: 1px solid #567; padding: 6px;">Radionica: Izrada web-stranice</td>
+            <td style="border: 1px solid #567; padding: 6px;">Programiranje senzora</td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">11:15</th>
+            <td colspan="3" style="border: 1px solid #567; padding: 6px;">Velika pauza za marendu i obilazak učeničkih štandova</td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #567; padding: 6px;">11:45</th>
+            <td style="border: 1px solid #567; padding: 6px;">Finale turnira i proglašenje pobjednika</td>
+            <td style="border: 1px solid #567; padding: 6px;">Prezentacija baza podataka</td>
+            <td style="border: 1px solid #567; padding: 6px;">Demonstracija gotovih prototipova</td>
+        </tr>
+    </table>
+
+</body>
+</html>

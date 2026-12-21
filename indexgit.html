@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mrežno središte</title>
+  <link rel="stylesheet" href="stil.css">
+
+  <style>
+    :root {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-hover: #1e293b;
+  --border: #283548;
+  --text: #eef2f7;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.12), transparent 55%),
+    var(--bg);
+}
+
+.zaglavlje {
+  border-bottom: 1px solid var(--border);
+  background: rgba(23, 31, 43, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+.zaglavlje-unutarnje {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+.oznaka {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.zaglavlje h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.zaglavlje p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.raspored {
+  width: min(1040px, 100%);
+  margin: 2.25rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  flex: 1;
+}
+
+.bocna-nav {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.nav-naslov {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bocna-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bocna-nav a {
+  display: block;
+  padding: 0.35rem 0.55rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bocna-nav a:hover,
+.bocna-nav a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  outline: none;
+}
+
+.podnav {
+  margin-top: 0.25rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--border);
+}
+
+.podnav a {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.sekcija,
+.podsekcija {
+  scroll-margin-top: 1.5rem;
+}
+
+.sekcija h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.podsekcija {
+  margin-top: 1.75rem;
+}
+
+.podsekcija h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.okvir-tekst {
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.okvir-tekst p {
+  margin: 0;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.stavka {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.kartica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.05rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.kartica-lijevo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.broj {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.naziv {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.strelica {
+  color: var(--muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.kartica:hover,
+.kartica:focus-visible {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.kartica:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.kartica:hover .strelica,
+.kartica:focus-visible .strelica {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.opis {
+  margin: 0;
+  padding-left: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.prazno {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+
+footer {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .raspored {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bocna-nav {
+    position: static;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="zaglavlje">
+    <div class="zaglavlje-unutarnje">
+      <span class="oznaka">Arhiva vježbi</span>
+      <h1>Mrežno središte</h1>
+      <p>Odaberi sekciju ili stranicu iz popisa.</p>
+    </div>
+  </header>
+
+  <div class="raspored">
+    <nav class="bocna-nav" aria-label="Navigacija po stranici">
+      <p class="nav-naslov">Sadržaj</p>
+      <ul>
+        <li><a href="#o-meni">O meni</a></li>
+        <li>
+          <a href="#radovi">Radovi</a>
+          <ul class="podnav">
+            <li><a href="#sjiwp">SJIWP</a></li>
+            <li><a href="#primjenjena-matematika">Primijenjena matematika</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="o-meni" class="sekcija">
+        <h2>O meni</h2>
+        <div class="okvir-tekst">
+          <p>Moje ime je Tin Ešegović i pohađam tehničku školu ruđera boškovića. Na ovom mrežnom središtu mozete pronaći sve moje radove vezane uz web stranice.</p>
+        </div>
+      </section>
+
+      <section id="radovi" class="sekcija">
+        <h2>Radovi</h2>
+
+        <div id="sjiwp" class="podsekcija">
+          <h3>SJIWP</h3>
+          <div id="sjiwp-lista" class="lista" aria-label="Dostupne SJIWP vježbe"></div>
+        </div>
+
+        <div id="primjenjena-matematika" class="podsekcija">
+          <h3>Primijenjena matematika</h3>
+          <div id="matematika-lista" class="lista" aria-label="Dostupni radovi iz primijenjene matematike"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Osobno mrežno središte</p>
+  </footer>
+
+  <script>
+    const sjiwpStranice = [
+      { naziv: "LV11", putanja: "stranice/SJIWP/lv11/lv11.html", opis: "u ovoj vježbi izradio sam stranicu koja čitatelju pomaže upoznati Island." },
+      { naziv: "LV10", putanja: "stranice/SJIWP/lv10/lv10.html", opis: "u ovoj vježbi izradio sam stranicu koja slikom, zvukom i videom predstavlja grad." },
+      { naziv: "LV9", putanja: "stranice/SJIWP/lv9/lv9.html", opis: "u ovoj vježbi izradio sam stranicu za mali školski događaj digitalni dan." },
+      { naziv: "LV8", putanja: "stranice/SJIWP/lv8/lv8.html", opis: "u ovoj vježbi izradio sam stranicu u kojoj oblikujem i primjenjujem obrasce za prikupljanje podataka o korisnicima." },
+      { naziv: "LV7", putanja: "stranice/SJIWP/lv7/lv7.html", opis: "u ovoj vježbi izradio sam stranicu za jednodnevni školski događaj: školski dan tehnologije i e-sporta."},
+      { naziv: "LV06", putanja: "stranice/SJIWP/lv13/lv13.html", opis: "u ovoj vježbi izradio sam stranicu za grad beč."},
+      { naziv: "LV05", putanja: "stranice/SJIWP/lv13/lv13.html", opis: "u ovoj vježbi napravio sam jednostavnu stranicu na temu zamišljeni festival."}
+      
+    ];
+
+    const matematikaStranice = [
+      {
+        naziv: "Zbrajanje i oduzimanje matrica",
+        putanja: "stranice/matematika/matrice.html",
+        opis: "izgrađena mrežna stranica u kojoj se može brzo i jednostavno zbrajati i oduzimati matrice tipa 1x1 do 8x8,za projekt iz primjenje matematike."
+      }
+    ];
+
+    function prikaziListu(selektor, podaci) {
+      const spremnik = document.querySelector(selektor);
+
+      if (podaci.length === 0) {
+        spremnik.innerHTML = '<p class="prazno">Stranice još nisu dodane.</p>';
+        return;
+      }
+
+      spremnik.innerHTML = podaci.map((stranica, i) => `
+        <article class="stavka">
+          <a class="kartica" href="${stranica.putanja}">
+            <span class="kartica-lijevo">
+              <span class="broj">${String(podaci.length - i).padStart(2, "0")}</span>
+              <span class="naziv">${stranica.naziv}</span>
+            </span>
+            <span class="strelica" aria-hidden="true">↗</span>
+          </a>
+          <p class="opis">${stranica.opis}</p>
+        </article>
+      `).join("");
+    }
+
+    prikaziListu("#sjiwp-lista", sjiwpStranice);
+    prikaziListu("#matematika-lista", matematikaStranice);
+  </script>
+</body>
+</html>
